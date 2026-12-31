@@ -1,0 +1,41 @@
+---
+layout: default
+---
+<article class="post container">
+  <header class="post-header" data-reveal>
+    <a class="back-link" href="{{ '/' | relative_url }}#transmissions"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg>返回探索日志</a>
+    <div class="post-header__meta">
+      <span>MISSION LOG</span><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time>
+    </div>
+    <h1>{{ page.title }}</h1>
+    <div class="post-header__bottom">
+      <div class="tag-list">{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugize }}"># {{ tag }}</a>{% endfor %}</div>
+      <span class="reading-time"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span data-reading-time>约 1 分钟阅读</span></span>
+    </div>
+  </header>
+
+  <div class="post-layout">
+    <div class="post-main">
+      <div class="post-content">
+        {{ content }}
+      </div>
+
+      <nav class="post-pagination" aria-label="相邻文章">
+        {% if page.previous %}
+        <a class="post-pagination__item" href="{{ page.previous.url | relative_url }}"><span>← 上一篇 / NEWER</span><strong>{{ page.previous.title }}</strong></a>
+        {% else %}<span></span>{% endif %}
+        {% if page.next %}
+        <a class="post-pagination__item post-pagination__item--next" href="{{ page.next.url | relative_url }}"><span>下一篇 / OLDER →</span><strong>{{ page.next.title }}</strong></a>
+        {% endif %}
+      </nav>
+    </div>
+
+    <aside class="post-sidebar" aria-label="文章导航">
+      <div class="toc-panel">
+        <p class="eyebrow">/ ON THIS PAGE</p>
+        <nav id="post-toc" class="post-toc" aria-label="本文目录"></nav>
+        <a class="toc-back" href="#main-content">↑ 返回顶部</a>
+      </div>
+    </aside>
+  </div>
+</article>

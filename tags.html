@@ -1,52 +1,29 @@
 ---
 layout: page
-title: 文章标签
+title: 探索坐标
+description: 按技术标签检索所有探索日志，找到你感兴趣的星域。
 permalink: /tags/
 ---
 
-<div class="tags">
-  {% assign tags = site.tags | sort %}
+{% assign tags = site.tags | sort %}
+<nav class="tag-navigation" aria-label="全部标签">
   {% for tag in tags %}
-    <div class="tag-group">
-      {% capture tag_name %}{{ tag | first }}{% endcapture %}
-      <h3 id="{{ tag_name | slugize }}">{{ tag_name }}</h3>
+  <a href="#{{ tag[0] | slugize }}">{{ tag[0] }}<sup>{{ tag[1].size }}</sup></a>
+  {% endfor %}
+</nav>
+
+<div class="tags">
+  {% for tag in tags %}
+    <section class="tag-group">
+      <h2 id="{{ tag[0] | slugize }}">{{ tag[0] }}<span>{{ tag[1].size }} LOG{% if tag[1].size > 1 %}S{% endif %}</span></h2>
       <ul>
-        {% for post in site.tags[tag_name] %}
+        {% for post in tag[1] %}
           <li>
             <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-            <span class="post-date">{{ post.date | date: "%Y-%m-%d" }}</span>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%Y.%m.%d' }}</time>
           </li>
         {% endfor %}
       </ul>
-    </div>
+    </section>
   {% endfor %}
 </div>
-
-<style>
-.tags {
-  margin: 2em 0;
-}
-.tag-group {
-  margin-bottom: 2em;
-}
-.tag-group h3 {
-  color: #333;
-  border-bottom: 2px solid #eee;
-  padding-bottom: 0.5em;
-  margin-bottom: 1em;
-}
-.tag-group ul {
-  list-style: none;
-  padding-left: 0;
-}
-.tag-group li {
-  margin-bottom: 0.5em;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.post-date {
-  color: #666;
-  font-size: 0.9em;
-}
-</style> 

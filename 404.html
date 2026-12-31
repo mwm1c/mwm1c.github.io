@@ -1,25 +1,15 @@
 ---
 permalink: /404.html
-layout: page
+layout: default
+title: 404 - 信号丢失
 ---
 
-<style type="text/css" media="screen">
-  .container {
-    margin: 10px auto;
-    max-width: 600px;
-    text-align: center;
-  }
-  h1 {
-    margin: 30px 0;
-    font-size: 4em;
-    line-height: 1;
-    letter-spacing: -1px;
-  }
-</style>
-
-<div class="container">
-  <h1>404</h1>
-
-  <p><strong>Page not found :(</strong></p>
-  <p>The requested page could not be found.</p>
+<div class="error-page container">
+  <div>
+    <p class="eyebrow">/ SIGNAL LOST</p>
+    <div class="error-page__code">404</div>
+    <h1>这颗星球尚未被发现</h1>
+    <p>你访问的坐标不存在，或许它已经漂向其他星系。</p>
+    <a class="button button--primary" href="{{ '/' | relative_url }}">返回基地<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6 6-6-6 6-6"/></svg></a>
+  </div>
 </div>

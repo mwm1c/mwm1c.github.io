@@ -1,0 +1,62 @@
+---
+layout: default
+---
+<section class="hero container">
+  <div class="hero-copy" data-reveal>
+    <p class="eyebrow"><span class="status-dot"></span>EXPLORING THE DIGITAL UNIVERSE</p>
+    <h1>在代码的宇宙中<br><span>持续探索。</span></h1>
+    <p class="hero-description">记录系统底层的星图，追踪开源世界的信号。<br>关于 Linux、内存管理与一切值得深入研究的技术。</p>
+    <div class="hero-actions">
+      <a class="button button--primary" href="#transmissions">开始探索<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m-6-6 6 6 6-6"/></svg></a>
+      <a class="button button--ghost" href="https://github.com/{{ site.github_username }}" target="_blank" rel="noopener noreferrer">访问 GITHUB<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+    <div class="hero-stats" aria-label="博客统计">
+      <div><strong>{% if site.posts.size < 10 %}0{% endif %}{{ site.posts.size }}</strong><span>探索日志</span></div>
+      <div><strong>{% if site.tags.size < 10 %}0{% endif %}{{ site.tags.size }}</strong><span>技术坐标</span></div>
+      <div><strong>∞</strong><span>保持好奇</span></div>
+    </div>
+  </div>
+  {% include space-scene.html %}
+  <a class="scroll-hint" href="#transmissions" aria-label="滚动到文章列表"><span>SCROLL TO DISCOVER</span><i></i></a>
+</section>
+
+<section id="transmissions" class="log-section container">
+  <div class="section-heading" data-reveal>
+    <div><p class="eyebrow">/ TRANSMISSIONS</p><h2>最新探索日志</h2></div>
+    <p>{{ site.posts.size }} 篇技术记录<span>ALL SYSTEMS NOMINAL</span></p>
+  </div>
+
+  <div class="post-grid">
+    {% for post in site.posts %}
+    <article class="post-card{% if forloop.first %} post-card--featured{% endif %}" data-reveal>
+      <div class="post-card__top">
+        <span class="post-card__index">LOG / {% if forloop.index < 10 %}00{% else %}0{% endif %}{{ forloop.index }}</span>
+        {% if forloop.first %}<span class="featured-label"><span class="status-dot"></span>LATEST SIGNAL</span>{% else %}<span class="post-card__date">{{ post.date | date: '%Y.%m.%d' }}</span>{% endif %}
+      </div>
+      <a class="post-card__link" href="{{ post.url | relative_url }}" aria-label="阅读：{{ post.title | escape }}">
+        <h3>{{ post.title }}</h3>
+        <p>{{ post.excerpt | strip_html | truncate: 150 }}</p>
+      </a>
+      <div class="post-card__footer">
+        <div class="tag-list">
+          {% for tag in post.tags limit: 3 %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugize }}"># {{ tag }}</a>{% endfor %}
+        </div>
+        <a class="round-link" href="{{ post.url | relative_url }}" aria-label="阅读：{{ post.title | escape }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="coordinates container" data-reveal>
+  <div class="section-heading section-heading--compact">
+    <div><p class="eyebrow">/ COORDINATES</p><h2>探索坐标</h2></div>
+    <a href="{{ '/tags/' | relative_url }}">查看全部标签<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+  </div>
+  <div class="coordinate-cloud">
+    {% assign tags = site.tags | sort %}
+    {% for tag in tags %}
+    <a href="{{ '/tags/' | relative_url }}#{{ tag[0] | slugize }}"><span>#</span>{{ tag[0] }}<sup>{{ tag[1].size }}</sup></a>
+    {% endfor %}
+  </div>
+</section>
